@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CODTECH | Real-time Chat</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>💬 CODTECH Chat</h1>
+      <div id="status">Disconnected</div>
+    </header>
+
+    <section class="join" id="joinSection">
+      <form id="joinForm">
+        <label for="name">Enter your name</label>
+        <input id="name" type="text" placeholder="e.g., Akash" required maxlength="20"/>
+        <button type="submit">Join</button>
+      </form>
+    </section>
+
+    <main class="chat hidden" id="chatSection">
+      <aside class="sidebar">
+        <h3>Online</h3>
+        <ul id="users"></ul>
+      </aside>
+
+      <section class="room">
+        <ul id="messages"></ul>
+        <div id="typing"></div>
+        <form id="form" autocomplete="off">
+          <input id="input" placeholder="Type a message..." maxlength="500"/>
+          <button>Send</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

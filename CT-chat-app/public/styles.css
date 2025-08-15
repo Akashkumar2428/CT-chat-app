@@ -1,0 +1,62 @@
+
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --accent: #f97316;
+  --muted: #94a3b8;
+  --text: #e5e7eb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg); color: var(--text);
+  display: grid; place-items: center; min-height: 100dvh;
+}
+.app { width: min(900px, 95vw); }
+header {
+  display: flex; align-items: baseline; gap: 12px; justify-content: space-between;
+  margin-bottom: 12px;
+}
+h1 { margin: 0; font-size: 1.6rem; }
+#status { font-size: .9rem; color: var(--muted); }
+
+.join, .chat {
+  background: var(--card);
+  border-radius: 16px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.hidden { display: none; }
+
+#joinForm {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+}
+input, button {
+  padding: 10px 12px; border-radius: 10px; border: 1px solid #243244;
+  background: #0b1220; color: var(--text);
+}
+button { background: var(--accent); border: none; color: #111827; font-weight: 700; cursor: pointer; }
+
+.chat {
+  display: grid; grid-template-columns: 220px 1fr; gap: 16px;
+}
+.sidebar {
+  background: #0b1220; border-radius: 12px; padding: 12px; height: 60vh; overflow: auto;
+}
+.sidebar h3 { margin: 0 0 8px 0; font-size: 1rem; color: var(--muted); }
+.sidebar ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.sidebar li { padding: 8px 10px; border-radius: 8px; background: #0f172a; }
+
+.room {
+  display: grid; grid-template-rows: 1fr auto auto; gap: 8px;
+}
+#messages {
+  list-style: none; margin: 0; padding: 0; height: 60vh; overflow: auto;
+  display: grid; gap: 8px;
+}
+.msg { padding: 10px 12px; border-radius: 12px; background: #0b1220; }
+.msg .meta { font-size: .75rem; color: var(--muted); margin-bottom: 4px; }
+.msg.self { background: #062a22; }
+.msg.system { background: #251606; color: #ffd9bf; }
+
+#typing { font-size: .85rem; color: var(--muted); min-height: 1.2em; }
+#form { display: flex; gap: 8px; }
+#input { flex: 1; }
